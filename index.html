@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SpliceMark · Audio repair bench</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.mjs"></script>
+</head>
+<body>
+  <header class="shell masthead">
+    <div><h1>SpliceMark</h1><p>Repair a recording with a synchronized backup take.</p></div>
+    <button id="demo">Load teaching pair</button>
+  </header>
+  <main class="shell desk">
+    <aside aria-label="Repair controls">
+      <section class="panel">
+        <h2>Sources</h2>
+        <label>Primary WAV <input type="file" id="primary-file" accept=".wav,audio/wav"></label>
+        <p id="primary-source" class="read">Choose the master recording.</p>
+        <label>Backup WAV <input type="file" id="backup-file" accept=".wav,audio/wav"></label>
+        <p id="backup-source" class="read">Choose the independent take.</p>
+      </section>
+      <section class="panel">
+        <h2>Frame settings</h2>
+        <p class="note">Use the same cue in each source. The start is included and the end is excluded.</p>
+        <form id="settings">
+          <div class="fields">
+            <label>Primary sync <input name="primaryAnchor" type="number" min="0" step="1" required></label>
+            <label>Backup sync <input name="backupAnchor" type="number" min="0" step="1" required></label>
+            <label>Repair start <input name="start" type="number" min="0" step="1" required></label>
+            <label>Repair end <input name="end" type="number" min="1" step="1" required></label>
+            <label>Fade frames <input name="fade" type="number" min="0" step="1" required></label>
+          </div>
+          <button type="submit" id="render" class="accent" disabled>Render repair</button>
+        </form>
+        <div class="secondary"><button id="save" disabled>Save order</button><button id="reopen" disabled>Reopen saved order</button></div>
+      </section>
+    </aside>
+    <div class="output">
+      <section class="panel tapes" aria-label="Waveform comparison">
+        <h2>Waveforms</h2>
+        <figure><figcaption>Primary <span id="primary-span"></span></figcaption><canvas width="900" height="74" id="primary-wave" aria-label="Primary waveform"></canvas></figure>
+        <figure><figcaption>Backup <span id="backup-span"></span></figcaption><canvas width="900" height="74" id="backup-wave" aria-label="Backup waveform"></canvas></figure>
+        <figure><figcaption>Rendered <span id="rendered-span"></span></figcaption><canvas width="900" height="90" id="rendered-wave" aria-label="Rendered waveform"></canvas></figure>
+      </section>
+      <section class="panel edition">
+        <div class="headline"><h2>Repair output</h2><p id="revision"></p></div>
+        <p id="status" role="status" aria-live="polite">Load two WAV files or try the teaching pair.</p>
+        <audio id="listen" controls hidden aria-label="Listen to the rendered repair"></audio>
+        <div class="secondary"><a id="download" hidden download="splice-repair.wav">Download WAV</a><a id="ledger-download" hidden download="splice-ledger.csv">Download source ledger</a></div>
+        <table id="ledger" hidden><caption>Frame source ledger</caption><thead><tr><th scope="col">Source</th><th scope="col">Primary frames</th><th scope="col">Backup frames</th></tr></thead><tbody></tbody></table>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
