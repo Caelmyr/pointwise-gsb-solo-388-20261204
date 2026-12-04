@@ -22,7 +22,22 @@
         <p id="backup-source" class="read">Choose the independent take.</p>
       </section>
       <section class="panel">
-        <h2>Frame settings</h2>
+        <h2>Search a drop</h2>
+        <p class="note">The drop is fixed by its start and end. The window moves inside the two allowed ranges; each seam keeps its original shape.</p>
+        <form id="search-settings">
+          <div class="fields">
+            <label>Drop start <input name="badStart" type="number" min="0" step="1" required></label>
+            <label>Drop end <input name="badEnd" type="number" min="1" step="1" required></label>
+            <label>Earliest start <input name="startMin" type="number" min="0" step="1" required></label>
+            <label>Latest start <input name="startMax" type="number" min="0" step="1" required></label>
+            <label>Earliest end <input name="endMin" type="number" min="1" step="1" required></label>
+            <label>Latest end <input name="endMax" type="number" min="1" step="1" required></label>
+          </div>
+          <button type="submit" id="search" class="accent" disabled>Search two drafts</button>
+        </form>
+      </section>
+      <section class="panel">
+        <h2>Manual repair</h2>
         <p class="note">Use the same cue in each source. The start is included and the end is excluded.</p>
         <form id="settings">
           <div class="fields">
@@ -32,9 +47,9 @@
             <label>Repair end <input name="end" type="number" min="1" step="1" required></label>
             <label>Fade frames <input name="fade" type="number" min="0" step="1" required></label>
           </div>
-          <button type="submit" id="render" class="accent" disabled>Render repair</button>
+          <button type="submit" id="render" disabled>Render repair</button>
         </form>
-        <div class="secondary"><button id="save" disabled>Save order</button><button id="reopen" disabled>Reopen saved order</button></div>
+        <div class="secondary"><button id="save" disabled>Save order</button><button id="reopen" disabled>Reopen saved order</button><button id="reopen-approved" disabled>Reopen approved draft</button></div>
       </section>
     </aside>
     <div class="output">
@@ -44,8 +59,14 @@
         <figure><figcaption>Backup <span id="backup-span"></span></figcaption><canvas width="900" height="74" id="backup-wave" aria-label="Backup waveform"></canvas></figure>
         <figure><figcaption>Rendered <span id="rendered-span"></span></figcaption><canvas width="900" height="90" id="rendered-wave" aria-label="Rendered waveform"></canvas></figure>
       </section>
+      <section class="panel drafts-panel" aria-label="Draft repairs">
+        <div class="headline"><h2>Draft repairs</h2><p id="revision"></p></div>
+        <p id="draft-note" class="note"></p>
+        <div id="drafts" hidden></div>
+        <button id="approve" class="accent" disabled>Approve selected draft</button>
+      </section>
       <section class="panel edition">
-        <div class="headline"><h2>Repair output</h2><p id="revision"></p></div>
+        <div class="headline"><h2>Repair output</h2><p id="jump-summary"></p></div>
         <p id="status" role="status" aria-live="polite">Load two WAV files or try the teaching pair.</p>
         <audio id="listen" controls hidden aria-label="Listen to the rendered repair"></audio>
         <div class="secondary"><a id="download" hidden download="splice-repair.wav">Download WAV</a><a id="ledger-download" hidden download="splice-ledger.csv">Download source ledger</a></div>

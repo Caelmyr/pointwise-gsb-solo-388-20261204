@@ -71,6 +71,23 @@ export function encodeWav({rate, channels, frames, samples}) {
   return view.buffer;
 }
 
+export function encodeBase64(buffer) {
+  const bytes = new Uint8Array(buffer);
+  let binary = '';
+  for (let start = 0; start < bytes.length; start += 0x8000) {
+    binary += String.fromCharCode(...bytes.subarray(start, start + 0x8000));
+  }
+  return btoa(binary);
+}
+
+export function decodeBase64(text) {
+  if (typeof text !== 'string' || !text) throw new Error('The saved draft audio is missing.');
+  const binary = atob(text);
+  const bytes = new Uint8Array(binary.length);
+  for (let index = 0; index < binary.length; index++) bytes[index] = binary.charCodeAt(index);
+  return decodeWav(bytes.buffer);
+}
+
 export async function openSource(buffer, name) {
   const audio = decodeWav(buffer);
   const hash = await globalThis.crypto.subtle.digest('SHA-256', buffer);
