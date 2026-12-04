@@ -23,7 +23,7 @@
       </section>
       <section class="panel">
         <h2>Frame settings</h2>
-        <p class="note">Use the same cue in each source. The start is included and the end is excluded.</p>
+        <p class="note">Use the same cue in each source. The start is included and the end is excluded. Wiring windows live on healthy primary audio and must stay inside the synchronized overlap.</p>
         <form id="settings">
           <div class="fields">
             <label>Primary sync <input name="primaryAnchor" type="number" min="0" step="1" required></label>
@@ -31,8 +31,18 @@
             <label>Repair start <input name="start" type="number" min="0" step="1" required></label>
             <label>Repair end <input name="end" type="number" min="1" step="1" required></label>
             <label>Fade frames <input name="fade" type="number" min="0" step="1" required></label>
+            <label>Window 1 start <input name="window1From" type="number" min="0" step="1" required></label>
+            <label>Window 1 end <input name="window1To" type="number" min="1" step="1" required></label>
+            <label>Window 2 start <input name="window2From" type="number" min="0" step="1" required></label>
+            <label>Window 2 end <input name="window2To" type="number" min="1" step="1" required></label>
           </div>
-          <button type="submit" id="render" class="accent" disabled>Render repair</button>
+          <fieldset class="modes">
+            <legend>Wiring mode</legend>
+            <label class="inline"><input type="radio" name="mode" value="fixed" checked> Fixed: both windows must agree</label>
+            <label class="inline"><input type="radio" name="mode" value="segmented"> Segmented: re-plug switch inside the repair</label>
+          </fieldset>
+          <label id="switch-row" hidden>Re-plug switch frame (primary frame, new wiring starts there) <input name="switchFrame" type="number" min="0" step="1"></label>
+          <button type="submit" id="render" class="accent" disabled>Analyze windows and render repair</button>
         </form>
         <div class="secondary"><button id="save" disabled>Save order</button><button id="reopen" disabled>Reopen saved order</button></div>
       </section>
@@ -47,9 +57,11 @@
       <section class="panel edition">
         <div class="headline"><h2>Repair output</h2><p id="revision"></p></div>
         <p id="status" role="status" aria-live="polite">Load two WAV files or try the teaching pair.</p>
+        <table id="wiring-report" hidden><caption>Signed stereo correlation per window — every primary channel takes one backup channel</caption><thead><tr><th scope="col">Window</th><th scope="col">Rank</th><th scope="col">Wiring</th><th scope="col">Mapping (with polarity)</th><th scope="col">r P-L</th><th scope="col">r P-R</th><th scope="col">Mean r</th></tr></thead><tbody></tbody></table>
+        <p id="wiring-summary" class="read"></p>
         <audio id="listen" controls hidden aria-label="Listen to the rendered repair"></audio>
         <div class="secondary"><a id="download" hidden download="splice-repair.wav">Download WAV</a><a id="ledger-download" hidden download="splice-ledger.csv">Download source ledger</a></div>
-        <table id="ledger" hidden><caption>Frame source ledger</caption><thead><tr><th scope="col">Source</th><th scope="col">Primary frames</th><th scope="col">Backup frames</th></tr></thead><tbody></tbody></table>
+        <table id="ledger" hidden><caption>Frame source ledger</caption><thead><tr><th scope="col">Source</th><th scope="col">Primary frames</th><th scope="col">Backup frames</th><th scope="col">Backup mics and polarity</th></tr></thead><tbody></tbody></table>
       </section>
     </div>
   </main>
