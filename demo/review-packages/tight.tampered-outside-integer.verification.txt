@@ -1,0 +1,14 @@
+# Tampered package B — outside-window integer changed, embedded digests re-signed
+file: tight.tampered-outside-integer.review.json
+accepted: false
+tier: tight · revision: 1
+disclosed backup frames: 2685 (contributing 2685, witnesses 0)
+outside-window integer errors: 1
+window recompute mismatches: 0
+held delivered-WAV digest match: n/a (embedded digest internally consistent: true)
+source status: primary original-source-verified · backup digest-held-provenance-pending
+
+findings:
+- [delivered-wav/outside-window-integer] Delivered frame 3000 channel 1 changed outside the repair window. {"frame":3000,"channel":1,"primary":2539,"delivered":3316}
+open question · backupProvenance: pending-original: locate the original backup take or confirmation photograph; the recorded whole-track SHA alone does not verify provenance.
+open question · offsetProvenance: pending-original: no offset witness is disclosed at the tight tier.

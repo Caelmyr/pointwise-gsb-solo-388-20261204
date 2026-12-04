@@ -1,0 +1,11 @@
+# Honest edge-evidence package — held digests, no backup take
+file: edge-evidence.review.json
+accepted: true
+tier: edge-evidence · revision: 1
+disclosed backup frames: 2687 (contributing 2685, witnesses 2)
+outside-window integer errors: 0
+window recompute mismatches: 0
+held delivered-WAV digest match: true (embedded digest internally consistent: true)
+source status: primary original-source-verified · backup digest-held-provenance-pending
+open question · backupProvenance: pending-original: locate the original backup take or confirmation photograph; the recorded whole-track SHA alone does not verify provenance.
+open question · offsetProvenance: partial: edge witnesses can adjudicate the offset at both seams; the original backup take is still required to verify it across the whole span.

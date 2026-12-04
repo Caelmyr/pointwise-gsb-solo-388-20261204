@@ -1,0 +1,5 @@
+# Honest edge-evidence package — full original backup supplied
+accepted: true
+original backup SHA matches recorded: true
+sample values checked across disclosed fragments: 5374
+offset adjudication pass: true (checked-against-original-backup)

@@ -4,6 +4,9 @@ import {makePlan} from './plan.mjs';
 import {mixAudio} from './mix.mjs';
 import {inspectMix, ledgerCsv} from './evidence.mjs';
 import {createRevision, reopenOrder, saveOrder} from './revisions.mjs';
+import {EDGE, TIGHT, buildReviewPackage, packageJson} from './package.mjs';
+import {verifyReviewPackage} from './verify.mjs';
+import {importReviewPackage} from './review-store.mjs';
 
 const fields = ['primaryAnchor', 'backupAnchor', 'start', 'end', 'fade'];
 
@@ -23,6 +26,7 @@ function startPage() {
   const revision = createRevision();
   const template = {primaryAnchor:2400, backupAnchor:2528, start:4980, end:7680, fade:128};
   let objectUrls = [];
+  let pendingReview = {json: null, backup: null};
 
   function setStatus(message, error = false) {
     byId('status').textContent = message;
@@ -84,11 +88,13 @@ function startPage() {
   function clearOutput() {
     for (const url of objectUrls) URL.revokeObjectURL(url);
     objectUrls = [];
-    for (const id of ['download','ledger-download']) {
+    for (const id of ['download','ledger-download','tight-download','edge-download']) {
       const el = byId(id);
       el.hidden = true;
       el.removeAttribute('href');
     }
+    byId('package-summary').hidden = true;
+    byId('package-summary').textContent = '';
     const audio = byId('listen');
     audio.pause();
     audio.hidden = true;
@@ -126,6 +132,33 @@ function startPage() {
     }
     table.hidden = false;
     byId('save').disabled = false;
+    publishReviewPackages(output);
+  }
+
+  async function publishReviewPackages(output) {
+    const {plan, result, settings} = output;
+    const tiers = [[TIGHT,'tight-download'],[EDGE,'edge-download']];
+    const summaries = [];
+    for (const [tier, id] of tiers) {
+      try {
+        const review = await buildReviewPackage(
+          {tier, primary:sources.primary, backup:sources.backup, plan, settings, result, revision:plan.revision});
+        const url = URL.createObjectURL(new Blob([packageJson(review)],{type:'application/json'}));
+        objectUrls.push(url);
+        const link = byId(id);
+        link.href = url;
+        link.hidden = false;
+        summaries.push(`${tier}: ${review.manifest.disclosure.disclosedBackupFrames} backup frame(s) ` +
+          `(${review.manifest.disclosure.tightContributingFrames} contributing, ` +
+          `${review.manifest.disclosure.edgeWitnessFrames} offset witness)`);
+      } catch (error) {
+        byId(id).hidden = true;
+        summaries.push(`${tier}: unavailable (${error.message})`);
+      }
+    }
+    const summary = byId('package-summary');
+    summary.textContent = summaries.join(' · ');
+    summary.hidden = false;
   }
 
   function invalidate(message) {
@@ -205,7 +238,100 @@ function startPage() {
       render();
     } catch (error) {setStatus(error.message,true);}
   });
+
+  byId('review-file').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    pendingReview = {json: null, backup: null};
+    byId('review-run').disabled = true;
+    if (!file) return;
+    try {
+      pendingReview.json = await file.text();
+      byId('review-run').disabled = !sources.primary;
+    } catch (error) { setStatus(error.message, true); }
+  });
+  byId('review-backup-file').addEventListener('change', async event => {
+    const file = event.target.files[0];
+    pendingReview.backup = null;
+    if (!file) return;
+    try {
+      pendingReview.backup = await openSource(await file.arrayBuffer(), file.name);
+    } catch (error) { setStatus(error.message, true); }
+  });
+  byId('review-run').addEventListener('click', async () => {
+    const report = byId('review-report');
+    if (!pendingReview.json || !sources.primary) {
+      setStatus('Load the original primary and choose a review package first.', true);
+      return;
+    }
+    const digest = id => byId(id).value.trim() || undefined;
+    try {
+      const result = await verifyReviewPackage(pendingReview.json, {
+        primary: sources.primary,
+        originalBackup: pendingReview.backup,
+        expectedDigests: {
+          primarySha256: digest('held-primary'),
+          backupSha256: digest('held-backup'),
+          deliveredWavSha256: digest('held-wav'),
+        },
+      });
+      // Only packages that pass verification enter the review-package store.
+      if (result.accepted) importReviewPackage(localStorage, pendingReview.json);
+      report.textContent = formatReviewReport(result);
+      report.classList.toggle('ok', result.accepted);
+      report.classList.toggle('bad', !result.accepted);
+      report.hidden = false;
+      setStatus(result.accepted
+        ? `Review package accepted at tier ${result.tier}.`
+        : `Review package refused: ${result.findings.length} finding(s). See the report.`, !result.accepted);
+    } catch (error) {
+      report.textContent = `Verification could not run: ${error.message}`;
+      report.classList.remove('ok');
+      report.classList.add('bad');
+      report.hidden = false;
+      setStatus(error.message, true);
+    }
+  });
   clearOutput();
+}
+
+function formatReviewReport(report) {
+  const lines = [
+    `accepted: ${report.accepted}`,
+    `tier: ${report.tier} · revision: ${report.revision}`,
+  ];
+  if (report.disclosedFrames) {
+    lines.push(`disclosed backup frames: ${report.disclosedFrames.totalBackupFrames} ` +
+      `(contributing ${report.disclosedFrames.tightContributing}, witnesses ${report.disclosedFrames.edgeWitnesses})`);
+  }
+  if (report.recompute) {
+    lines.push(`outside-window integer errors: ${report.recompute.outsideErrors}`);
+    lines.push(`window recompute mismatches: ${report.recompute.windowMismatches} ` +
+      `(backup samples used: ${report.recompute.backupSamplesUsed}, ` +
+      `positive-weight frames reproduced from primary alone: ${report.recompute.positiveWeightPrimaryOnlyFrames})`);
+  }
+  if (report.offsetAdjudication?.available) {
+    lines.push(`offset adjudication: mapping ${report.offsetAdjudication.mappingPass ? 'pass' : 'fail'}, ` +
+      `witness values ${report.offsetAdjudication.sampleValues}`);
+  } else {
+    lines.push('offset adjudication: unavailable at the tight tier');
+  }
+  if (report.sourceStatus) {
+    lines.push(`source status: primary ${report.sourceStatus.primary} · backup ${report.sourceStatus.backup}`);
+  }
+  if (report.originalBackupCheck) {
+    lines.push(`original backup check: ${report.originalBackupCheck.pass ? 'pass' : 'fail'} ` +
+      `(${report.originalBackupCheck.framesChecked} sample values checked)`);
+  }
+  if (report.digestVerdict) {
+    lines.push(`held WAV digest: ${report.digestVerdict.deliveredWav.heldMatchesActual === null
+      ? 'not supplied' : report.digestVerdict.deliveredWav.heldMatchesActual ? 'match' : 'MISMATCH'}`);
+  }
+  for (const [key, text] of Object.entries(report.openQuestions ?? {})) lines.push(`open question · ${key}: ${text}`);
+  if (report.findings.length) {
+    lines.push('', 'findings:');
+    for (const finding of report.findings) lines.push(`- [${finding.kind}] ${finding.message}`);
+  }
+  return lines.join('\n');
 }
 
 if (typeof document !== 'undefined') startPage();

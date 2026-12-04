@@ -51,6 +51,26 @@
         <div class="secondary"><a id="download" hidden download="splice-repair.wav">Download WAV</a><a id="ledger-download" hidden download="splice-ledger.csv">Download source ledger</a></div>
         <table id="ledger" hidden><caption>Frame source ledger</caption><thead><tr><th scope="col">Source</th><th scope="col">Primary frames</th><th scope="col">Backup frames</th></tr></thead><tbody></tbody></table>
       </section>
+      <section class="panel packages" aria-label="Portable review packages">
+        <h2>Take-away review packages</h2>
+        <p class="note">The tight package carries only backup frames with a non-zero contribution to this WAV. The edge-evidence package adds exactly one original backup reference frame at each end for offset adjudication. Neither contains the whole backup take.</p>
+        <div class="secondary">
+          <a id="tight-download" hidden download="splice-review-tight.json">Download tight package</a>
+          <a id="edge-download" hidden download="splice-review-edge.json">Download edge-evidence package</a>
+        </div>
+        <p id="package-summary" class="read" hidden></p>
+      </section>
+      <section class="panel review" aria-label="Verify a received package">
+        <h2>Verify a received package</h2>
+        <p class="note">Imported packages are stored separately from saved orders and never overwrite their source provenance. Hold the original primary and the two source SHA-256 values out of band.</p>
+        <label>Review package JSON <input type="file" id="review-file" accept=".json,application/json"></label>
+        <label>Held primary SHA-256 <input type="text" id="held-primary" spellcheck="false" autocomplete="off" placeholder="optional, from the original handoff"></label>
+        <label>Held backup SHA-256 <input type="text" id="held-backup" spellcheck="false" autocomplete="off" placeholder="optional, from the original handoff"></label>
+        <label>Held delivered-WAV SHA-256 <input type="text" id="held-wav" spellcheck="false" autocomplete="off" placeholder="optional, from the sender's out-of-band digest"></label>
+        <label>Original backup WAV (only when available) <input type="file" id="review-backup-file" accept=".wav,audio/wav"></label>
+        <div class="secondary"><button type="button" id="review-run" disabled>Verify package</button></div>
+        <pre id="review-report" class="report" hidden></pre>
+      </section>
     </div>
   </main>
 </body>

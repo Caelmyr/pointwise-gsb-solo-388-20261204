@@ -1,0 +1,14 @@
+# Tampered package A — backup amplitude changed, embedded digests re-signed
+file: tight.tampered-backup-sample.review.json
+accepted: false
+tier: tight · revision: 1
+disclosed backup frames: 2685 (contributing 2685, witnesses 0)
+outside-window integer errors: 0
+window recompute mismatches: 1
+held delivered-WAV digest match: n/a (embedded digest internally consistent: true)
+source status: primary original-source-verified · backup digest-held-provenance-pending
+
+findings:
+- [delivered-wav/window-sample] Rebuilt frame 5872 channel 0 does not match the delivered WAV. {"frame":5872,"channel":0,"rebuilt":1524,"delivered":290}
+open question · backupProvenance: pending-original: locate the original backup take or confirmation photograph; the recorded whole-track SHA alone does not verify provenance.
+open question · offsetProvenance: pending-original: no offset witness is disclosed at the tight tier.
