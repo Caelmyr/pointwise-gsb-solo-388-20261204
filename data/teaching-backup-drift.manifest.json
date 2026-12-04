@@ -1,0 +1,32 @@
+{
+  "generator": "tools/generate-drift-backup.mjs",
+  "input": "data/teaching-backup.wav",
+  "output": "data/teaching-backup-drift.wav",
+  "frames": 16384,
+  "rate": 8000,
+  "channels": 2,
+  "interpolation": "linear",
+  "outsideAnchorSpan": "extend nearest segment slope, clamp fractional coordinate to [0, frames-1]",
+  "anchors": [
+    {
+      "frame": 901,
+      "source": 896
+    },
+    {
+      "frame": 2528,
+      "source": 2528
+    },
+    {
+      "frame": 6540,
+      "source": 6528
+    },
+    {
+      "frame": 10572,
+      "source": 10528
+    },
+    {
+      "frame": 14185,
+      "source": 14128
+    }
+  ]
+}
