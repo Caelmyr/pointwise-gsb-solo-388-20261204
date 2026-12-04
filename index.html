@@ -10,7 +10,10 @@
 <body>
   <header class="shell masthead">
     <div><h1>SpliceMark</h1><p>Repair a recording with a synchronized backup take.</p></div>
-    <button id="demo">Load teaching pair</button>
+    <div class="secondary">
+      <button id="demo">Load offset teaching pair</button>
+      <button id="demo-tempo">Load tempo teaching pair</button>
+    </div>
   </header>
   <main class="shell desk">
     <aside aria-label="Repair controls">
@@ -22,7 +25,14 @@
         <p id="backup-source" class="read">Choose the independent take.</p>
       </section>
       <section class="panel">
-        <h2>Frame settings</h2>
+        <h2>Repair mode</h2>
+        <div class="mode-switch" role="radiogroup" aria-label="Repair mode">
+          <label class="mode-choice"><input type="radio" name="mode" value="legacy" checked> Single offset patch</label>
+          <label class="mode-choice"><input type="radio" name="mode" value="tempo"> Strike-anchored tempo repair</label>
+        </div>
+      </section>
+      <section class="panel" id="legacy-panel">
+        <h2>Frame settings · single offset</h2>
         <p class="note">Use the same cue in each source. The start is included and the end is excluded.</p>
         <form id="settings">
           <div class="fields">
@@ -34,6 +44,26 @@
           </div>
           <button type="submit" id="render" class="accent" disabled>Render repair</button>
         </form>
+      </section>
+      <section class="panel" id="tempo-panel" hidden>
+        <h2>Frame settings · tempo repair</h2>
+        <p class="note">Half-open frame ranges. The strike block moves whole, including every sample and channel; the content on each side is timed on its own ratio and never averaged into one interval-wide ratio.</p>
+        <form id="tempo-settings">
+          <div class="fields">
+            <label>Primary start <input name="primaryStart" type="number" min="0" step="1" required></label>
+            <label>Primary end <input name="primaryEnd" type="number" min="1" step="1" required></label>
+            <label>Backup start <input name="backupStart" type="number" min="0" step="1" required></label>
+            <label>Backup end <input name="backupEnd" type="number" min="1" step="1" required></label>
+            <label>Strike block start <input name="blockFrom" type="number" min="0" step="1" required></label>
+            <label>Strike block end <input name="blockTo" type="number" min="1" step="1" required></label>
+            <label>Strike center <input name="blockCenter" type="number" min="0" step="1" required></label>
+            <label>Strike landing <input name="blockLanding" type="number" min="0" step="1" required></label>
+            <label>Outer seam frames <input name="seam" type="number" min="0" step="1" required></label>
+          </div>
+          <button type="submit" id="render-tempo" class="accent" disabled>Render both drafts</button>
+        </form>
+      </section>
+      <section class="panel">
         <div class="secondary"><button id="save" disabled>Save order</button><button id="reopen" disabled>Reopen saved order</button></div>
       </section>
     </aside>
@@ -44,12 +74,39 @@
         <figure><figcaption>Backup <span id="backup-span"></span></figcaption><canvas width="900" height="74" id="backup-wave" aria-label="Backup waveform"></canvas></figure>
         <figure><figcaption>Rendered <span id="rendered-span"></span></figcaption><canvas width="900" height="90" id="rendered-wave" aria-label="Rendered waveform"></canvas></figure>
       </section>
-      <section class="panel edition">
+
+      <section class="panel edition" id="legacy-output">
         <div class="headline"><h2>Repair output</h2><p id="revision"></p></div>
-        <p id="status" role="status" aria-live="polite">Load two WAV files or try the teaching pair.</p>
+        <p id="status" role="status" aria-live="polite">Load two WAV files or try a teaching pair.</p>
         <audio id="listen" controls hidden aria-label="Listen to the rendered repair"></audio>
         <div class="secondary"><a id="download" hidden download="splice-repair.wav">Download WAV</a><a id="ledger-download" hidden download="splice-ledger.csv">Download source ledger</a></div>
         <table id="ledger" hidden><caption>Frame source ledger</caption><thead><tr><th scope="col">Source</th><th scope="col">Primary frames</th><th scope="col">Backup frames</th></tr></thead><tbody></tbody></table>
+      </section>
+
+      <section class="panel edition" id="tempo-output" hidden>
+        <div class="headline"><h2>Tempo repair · two drafts from one PCM plan</h2><p id="tempo-revision"></p></div>
+        <p id="tempo-status" role="status" aria-live="polite">Set the two ranges and strike markers, then render both drafts.</p>
+        <table id="tempo-ledger" hidden>
+          <caption>Frame map · source frames, output frames and per-side ratios; strike copied at ratio 1</caption>
+          <thead><tr><th scope="col">Segment</th><th scope="col">Primary (output) frames</th><th scope="col">Backup (source) frames</th><th scope="col">Ratio dst/src</th></tr></thead>
+          <tbody></tbody>
+        </table>
+        <p id="strike-map" class="read" hidden></p>
+        <div class="drafts">
+          <div class="draft">
+            <h3>Delivery · pitch preserved, stereo kept</h3>
+            <p id="wsola-checks" class="read"></p>
+            <audio id="listen-wsola" controls hidden aria-label="Listen to the pitch-preserving draft"></audio>
+            <div class="secondary"><a id="download-wsola" hidden download="splice-tempo-delivery.wav">Download delivery WAV</a></div>
+          </div>
+          <div class="draft">
+            <h3>Control · direct resample (pitch shifts)</h3>
+            <p id="resample-checks" class="read"></p>
+            <audio id="listen-resample" controls hidden aria-label="Listen to the resampled control draft"></audio>
+            <div class="secondary"><a id="download-resample" hidden download="splice-tempo-control.wav">Download control WAV</a></div>
+          </div>
+        </div>
+        <div class="secondary"><a id="tempo-ledger-download" hidden download="splice-tempo-ledger.csv">Download tempo frame ledger</a></div>
       </section>
     </div>
   </main>

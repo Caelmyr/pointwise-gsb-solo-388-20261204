@@ -219,9 +219,10 @@ test('saved settings are copied into and back out of storage', () => {
   saveOrder(store,primary,backup,altered,{revision:1});
   altered.end = 9;
   const reopened = reopenOrder(store,primary,backup);
-  assert.deepEqual(reopened,settings);
-  reopened.start = 1;
-  assert.deepEqual(reopenOrder(store,primary,backup),settings);
+  assert.equal(reopened.mode,'legacy');
+  assert.deepEqual(reopened.settings,settings);
+  reopened.settings.start = 1;
+  assert.deepEqual(reopenOrder(store,primary,backup).settings,settings);
 });
 
 test('empty storage cannot invent a saved repair', () => {
@@ -230,7 +231,7 @@ test('empty storage cannot invent a saved repair', () => {
 
 test('unsupported storage schema cannot restore a prior result', () => {
   const store = memory();
-  store.setItem(cacheKey,JSON.stringify({version:2,settings}));
+  store.setItem(cacheKey,JSON.stringify({version:2,mode:'unknown',settings}));
   assert.throws(() => reopenOrder(store,primary,backup),/format is invalid/);
 });
 
