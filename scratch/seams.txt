@@ -1,0 +1,38 @@
+Head seam window: primary-vs-backup disagreement (rms over 16 frames)
+ frame   dL     dR   agreeL(+/-)  agreeR(+/-)  pMid  pSide  bMid  bSide
+  4980   105.1   92.5    15/16        16/16        640  1100    631  1021
+  4996   191.0  117.1    16/16        15/16        732   698    623   620
+  5012   199.7  189.6    16/16        16/16       1183   646   1031   529
+  5028   228.5  136.0    16/16        16/16       1137   424    972   400
+  5044    51.4   67.9    16/16        16/16       1266   398   1231   365
+  5060   143.2  130.1    16/16        15/16       1254   386   1132   335
+  5076   165.5  184.0    16/16        16/16       1169   556   1020   512
+  5092   260.6  141.1    16/16        16/16        785   790    621   689
+  5108  1020.3  404.9    15/16        16/16        701   934    731  1089
+
+Tail seam window:
+ frame   dL     dR   agreeL  agreeR  pMid  pSide  bMid  bSide
+  7488   360.6  230.6    16/16  16/16    1409  2433   1332  2159
+  7504   507.1  295.0    15/16  16/16    2033  3107   1786  2802
+  7520   346.6  241.6    16/16  16/16    1966  2024   1723  1854
+  7536   245.9  373.6    16/16  16/16    2760  1659   2486  1502
+  7552   411.7  298.5    16/16  16/16    2796  1280   2514  1065
+  7568   477.9  275.1    16/16  16/16    3476   724   3110   703
+  7584   367.6  270.8    16/16  16/16    3058   542   2746   521
+  7600   404.2  376.6    16/16  16/16    2772  1877   2489  1615
+  7616   287.9  312.0    16/16  16/16    2614  1821   2339  1701
+  7632   368.4  231.7    16/16  16/16    1650  2260   1431  2054
+  7648   467.1  257.9    16/16  16/16    1608  3020   1438  2709
+  7664   425.5  285.5    16/16  16/16     770  2872    760  2518
+
+Candidate plans (fade=128): master deviation in blends + worst same-sign fraction
+  start= 4988 end= 7649 blendDev=   323.6 worstSameSign= 9/16
+  start= 4980 end= 7649 blendDev=   324.4 worstSameSign= 9/16
+  start= 4988 end= 7617 blendDev=   332.0 worstSameSign= 9/16
+  start= 4980 end= 7617 blendDev=   332.7 worstSameSign= 9/16
+  start= 4988 end= 7665 blendDev=   336.8 worstSameSign= 9/16
+  start= 4988 end= 7633 blendDev=   337.3 worstSameSign= 9/16
+  start= 4980 end= 7665 blendDev=   337.6 worstSameSign= 9/16
+  start= 4980 end= 7633 blendDev=   337.9 worstSameSign= 9/16
+  start= 4996 end= 7649 blendDev=   482.7 worstSameSign= 9/16
+  start= 4996 end= 7617 blendDev=   485.2 worstSameSign= 9/16

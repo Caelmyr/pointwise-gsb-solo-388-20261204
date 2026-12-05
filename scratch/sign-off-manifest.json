@@ -1,0 +1,19 @@
+{
+  "revision": 7,
+  "settings": {
+    "primaryAnchor": 2400,
+    "backupAnchor": 2528,
+    "start": 4980,
+    "end": 7680,
+    "fade": 128
+  },
+  "backupFramesBefore": 16384,
+  "replacementFrames": 16000,
+  "replacementBytes": 64044,
+  "primarySha256": "aa183b75c0f3c49fb5a593667e6e34438c6b2fe824348eba35d12814dc550b11",
+  "originalBackupSha256": "08a5d77a8abb5b11c4f5cae595e62986e0ddf8903ffede8a6117f54e92bee50c",
+  "replacementSha256": "82f2a45c2f2d13fa724443a61d32cf1a10b8eb36c9a0539ef3a074af7f256a3f",
+  "archive": "scratch/archive/teaching-backup.original.wav",
+  "outsideFramesExact": true,
+  "peak": 16637
+}

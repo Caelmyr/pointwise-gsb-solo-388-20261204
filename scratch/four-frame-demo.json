@@ -1,0 +1,65 @@
+{
+  "sampleSet": {
+    "primaryFrames": [
+      4988,
+      4992
+    ],
+    "backupFrames": [
+      5116,
+      5120
+    ],
+    "backupLeft": [
+      -835,
+      -619,
+      -415,
+      -228
+    ],
+    "backupRight": [
+      -243,
+      -637,
+      -1028,
+      -1387
+    ],
+    "allNonZero": true,
+    "sameSignEachFrame": true,
+    "sameCodeInvertible": true,
+    "invertedRight": [
+      243,
+      637,
+      1028,
+      1387
+    ]
+  },
+  "caseA_bothTracksInTarget": {
+    "renderedLeft": [
+      -818,
+      -588,
+      -371,
+      -172
+    ],
+    "renderedRight": [
+      -262,
+      -671,
+      -1077,
+      -1450
+    ],
+    "midRms": 683.7,
+    "sideRms": 391.13
+  },
+  "caseB_oneTrackCancels": {
+    "renderedLeft": [
+      -818,
+      -588,
+      -371,
+      -172
+    ],
+    "renderedRight": [
+      -19,
+      -34,
+      -49,
+      -63
+    ],
+    "midRms": 287.13,
+    "sideRms": 257.5
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "revision": 7,
+  "plan": {
+    "start": 4980,
+    "end": 7680,
+    "fade": 128,
+    "backupStart": 5108,
+    "backupEnd": 7808,
+    "offset": 128
+  },
+  "frames": 16000,
+  "channels": 2,
+  "peak": 16637,
+  "outsideFramesExact": true,
+  "outsideChangedSamples": 0,
+  "gapRange": [
+    5120,
+    7488
+  ],
+  "gapMidRms": 1667.78,
+  "gapSideRms": 1688.01,
+  "sideToMidRatio": 1.01,
+  "headFadeMidRms": 983.93,
+  "headFadeSideRms": 637.12,
+  "tailFadeMidRms": 2314.8,
+  "tailFadeSideRms": 1940.01
+}

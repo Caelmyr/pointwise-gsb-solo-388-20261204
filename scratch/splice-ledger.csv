@@ -1,0 +1,6 @@
+revision,source,primary_from,primary_end_exclusive,backup_from,backup_end_exclusive
+7,Primary,0,4980,,
+7,Fade in,4980,5108,5108,5236
+7,Backup,5108,7552,5236,7680
+7,Fade out,7552,7680,7680,7808
+7,Primary,7680,16000,,
