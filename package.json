@@ -1,0 +1,17 @@
+{
+  "name": "splicemark",
+  "version": "1.1.0",
+  "private": true,
+  "description": "SpliceMark local PCM repair bench with multi-backup, authorization-aware seam routing and frame-by-frame provenance verification.",
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "scenario:fixtures": "node tools/generate-scenario.mjs",
+    "delivery:build": "node tools/build-delivery.mjs",
+    "delivery:verify": "node tools/verify-delivery.mjs",
+    "serve": "python3 -m http.server 21388 --bind 127.0.0.1"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

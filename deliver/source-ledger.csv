@@ -1,0 +1,14 @@
+revision,row,kind,source_id,source_label,primary_from,primary_to_exclusive,provider_from,provider_to_exclusive,left_source,right_source,seam_at,fade_frames,placement,authorization,exact_provider_frames,checked_frames,sign_off
+1,1,pure,primary,Primary,0,4980,0,4980,,,,,,allowed,4980,4980,primary-verbatim
+1,2,fade,backup1,Primary → Backup 1,4980,5044,5108,5172,primary,backup1,4980,64,right,allowed,3,64,blend:primary->backup1
+1,3,pure,backup1,Backup 1,5044,5056,5172,5184,,,,,,allowed,12,12,replacement:backup1
+1,4,fade,backup1,Backup 1 → Backup 2,5056,5120,5184,5248,backup1,backup2,5120,64,left,allowed,1,64,blend:backup1->backup2
+1,5,pure,backup2,Backup 2,5120,6400,5056,6336,,,,,,allowed,1280,1280,replacement:backup2
+1,6,fade,backup1,Backup 2 → Backup 1,6400,6464,6528,6592,backup2,backup1,6400,64,right,allowed,1,64,blend:backup2->backup1
+1,7,pure,backup1,Backup 1,6464,6836,6592,6964,,,,,,allowed,372,372,replacement:backup1
+1,8,fade,backup1,Backup 1 → Room tone,6836,6900,6964,7028,backup1,room,6900,64,left,allowed,1,64,blend:backup1->room
+1,9,pure,room,Room tone,6900,7248,6900,7248,,,,,,allowed,348,348,replacement:room
+1,10,fade,backup1,Room tone → Backup 1,7248,7312,7376,7440,room,backup1,7248,64,right,allowed,1,64,blend:room->backup1
+1,11,pure,backup1,Backup 1,7312,7552,7440,7680,,,,,,allowed,240,240,replacement:backup1
+1,12,fade,backup1,Backup 1 → Primary,7552,7680,7680,7808,backup1,primary,7680,128,left,allowed,3,128,blend:backup1->primary
+1,13,pure,primary,Primary,7680,16000,7680,16000,,,,,,allowed,8320,8320,primary-verbatim

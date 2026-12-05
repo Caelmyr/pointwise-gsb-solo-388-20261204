@@ -1,0 +1,52 @@
+{
+  "format": "splicemark-manifest/v1",
+  "scenarioId": "splicemark-broadcast-teaching-388",
+  "sources": {
+    "primary": {
+      "file": "data/teaching-primary.wav",
+      "sha256": "aa183b75c0f3c49fb5a593667e6e34438c6b2fe824348eba35d12814dc550b11",
+      "bytes": 64044
+    },
+    "backup1": {
+      "file": "data/teaching-backup.wav",
+      "sha256": "08a5d77a8abb5b11c4f5cae595e62986e0ddf8903ffede8a6117f54e92bee50c",
+      "bytes": 65580
+    },
+    "backup2": {
+      "file": "data/teaching-backup-2.wav",
+      "sha256": "61b51020b6c46dc6febd29dd1082177c4d1f67927212a2f64c8218d24a40dd82",
+      "bytes": 64044
+    },
+    "room": {
+      "file": "data/teaching-room-tone.wav",
+      "sha256": "76a4b9a816670d67f6d35076b0527ae45617b1d0fcea1502130ee68d32cfea7f",
+      "bytes": 64044
+    }
+  },
+  "artifacts": {
+    "splicemark-public-repair.wav": {
+      "sha256": "c2af61bc3d4890b45697eedf5e8b8508497e53c49170ec555a370d40eb6f44c0",
+      "bytes": 64044
+    },
+    "seam-plan.json": {
+      "sha256": "5975ce4c8ed2e01e4360d119d9e77587e2d03ed3e61627c157ddffb35b054608",
+      "bytes": 4692
+    },
+    "source-ledger.csv": {
+      "sha256": "a051a11f5c5bf6fc772a25fbcffffb2a24921b56420b60022782d6c403e54064",
+      "bytes": 1563
+    },
+    "verification-report.json": {
+      "sha256": "1b87e1c1a4439a1e4f056f1315670da93a9417e036103bd9fa7bce025db38f37",
+      "bytes": 13894
+    },
+    "verification-report.csv": {
+      "sha256": "a4e020e04a6cf0a1918e28494da08ef4a291890446bca5fad189a643ed867e40",
+      "bytes": 1299
+    },
+    "SEAM-PLAN.md": {
+      "sha256": "d46a2beaaa04ac2b654b184d25d3b4a2474509472e9ee563d527def640694f2c",
+      "bytes": 2591
+    }
+  }
+}

@@ -6,6 +6,7 @@
   <title>SpliceMark · Audio repair bench</title>
   <link rel="stylesheet" href="style.css">
   <script type="module" src="src/app.mjs"></script>
+  <script type="module" src="src/broadcast-ui.mjs"></script>
 </head>
 <body>
   <header class="shell masthead">
@@ -50,6 +51,98 @@
         <audio id="listen" controls hidden aria-label="Listen to the rendered repair"></audio>
         <div class="secondary"><a id="download" hidden download="splice-repair.wav">Download WAV</a><a id="ledger-download" hidden download="splice-ledger.csv">Download source ledger</a></div>
         <table id="ledger" hidden><caption>Frame source ledger</caption><thead><tr><th scope="col">Source</th><th scope="col">Primary frames</th><th scope="col">Backup frames</th></tr></thead><tbody></tbody></table>
+      </section>
+
+      <section class="panel broadcast" id="broadcast-desk" aria-label="Public broadcast repair desk">
+        <div class="headline bc-head">
+          <div>
+            <h2>Broadcast repair · 公播修补版 <span class="zh">两台备机 · 授权边界 · 逐帧复验</span></h2>
+            <p class="note">Two backup takes keep their own finalized clocks. Mark authorization bans as primary-frame half-open ranges (a range can ban Backup 1 only near main frame 5120), route the real seam plan, and render. The finished WAV is re-verified frame by frame against the current sources and policy. Unnamed room tone may fill an occupied gap but is always labelled Room tone — never signed off as the Primary narration.</p>
+          </div>
+          <button type="button" id="bc-load-scenario" class="accent bc-load">Load broadcast scenario<br><span class="btn-zh">加载教学四源并渲染</span></button>
+        </div>
+
+        <div class="bc-sources">
+          <div class="bc-source">
+            <label>Primary WAV · 主轨 <input type="file" id="bc-primary-file" accept=".wav,audio/wav"></label>
+            <p id="bc-primary-source" class="read">Choose the master recording.</p>
+            <p id="bc-primary-span" class="read span"></p>
+            <canvas width="460" height="52" id="bc-wave-primary" aria-label="Primary waveform with ban overlays"></canvas>
+          </div>
+          <div class="bc-source">
+            <label>Backup 1 WAV · 备机一 <input type="file" id="bc-b1-file" accept=".wav,audio/wav"></label>
+            <p id="bc-b1-source" class="read">First backup machine, own sync decision.</p>
+            <p id="bc-b1-span" class="read span"></p>
+            <canvas width="460" height="52" id="bc-wave-b1" aria-label="Backup 1 waveform with ban overlays"></canvas>
+          </div>
+          <div class="bc-source">
+            <label>Backup 2 WAV · 备机二 <input type="file" id="bc-b2-file" accept=".wav,audio/wav"></label>
+            <p id="bc-b2-source" class="read">Second backup machine, its own alignment.</p>
+            <p id="bc-b2-span" class="read span"></p>
+            <canvas width="460" height="52" id="bc-wave-b2" aria-label="Backup 2 waveform with ban overlays"></canvas>
+          </div>
+          <div class="bc-source">
+            <label>Room tone WAV · 无姓名室内声 <input type="file" id="bc-room-file" accept=".wav,audio/wav"></label>
+            <p id="bc-room-source" class="read">Unnamed ambient bed for necessary fill only.</p>
+            <p id="bc-room-span" class="read span"></p>
+            <canvas width="460" height="52" id="bc-wave-room" aria-label="Room tone waveform"></canvas>
+          </div>
+        </div>
+
+        <div id="bc-settings" class="bc-settings">
+          <div class="bc-clock-grid">
+            <label>Backup 1 cue in Primary <input name="bcB1Primary" id="bc-b1-panchor" type="number" min="0" step="1" value="2400"></label>
+            <label>Backup 1 cue in B1 <input name="bcB1Anchor" id="bc-b1-anchor" type="number" min="0" step="1" value="2528"></label>
+            <label>Backup 2 cue in Primary <input name="bcB2Primary" id="bc-b2-panchor" type="number" min="0" step="1" value="2400"></label>
+            <label>Backup 2 cue in B2 <input name="bcB2Anchor" id="bc-b2-anchor" type="number" min="0" step="1" value="2336"></label>
+            <label>Room tone offset (frames) <input name="bcRoomOffset" id="bc-room-offset" type="number" step="1" value="0"></label>
+          </div>
+          <div class="bc-order-grid">
+            <label>Repair start <input id="bc-start" type="number" min="0" step="1" value="4980"></label>
+            <label>Repair end (exclusive) <input id="bc-end" type="number" min="1" step="1" value="7680"></label>
+            <label>Seam fade frames <input id="bc-fade" type="number" min="0" step="1" value="64"></label>
+            <label>Outer exit fade <input id="bc-outfade" type="number" min="0" step="1" value="128"></label>
+            <fieldset class="bc-prefs">
+              <legend>Live-source preference order</legend>
+              <label class="check"><input type="checkbox" id="bc-pref-b1" checked> Backup 1 · 备机一</label>
+              <label class="check"><input type="checkbox" id="bc-pref-b2" checked> Backup 2 · 备机二</label>
+              <label class="check"><input type="checkbox" id="bc-pref-room" checked> Room tone · 室内声</label>
+            </fieldset>
+          </div>
+        </div>
+
+        <div class="bc-auth">
+          <div class="bc-auth-head">
+            <h3>Authorization bans · 授权禁范围（主帧坐标 · 半开区间 · 只作用于所选来源）</h3>
+            <div class="secondary">
+              <button type="button" id="bc-add-ban">Add ban range</button>
+              <button type="button" id="bc-quick-ban">Ban Backup 1 near 5120</button>
+            </div>
+          </div>
+          <div id="bc-ban-rows" class="ban-rows"></div>
+          <p class="note">A banned source carries exactly zero weight at every banned frame — including seam crossfades. After editing a ban or a backup clock, render a new revision; the verification always replays against the current sources and policy.</p>
+        </div>
+
+        <button type="button" id="bc-render" class="accent bc-render">Route &amp; render broadcast repair · 按当前授权与时钟路由渲染</button>
+        <p id="bc-status" class="bc-status" role="status" aria-live="polite">Load the broadcast scenario, or choose the four WAV sources yourself.</p>
+        <div id="bc-verify-badge" class="verify-badge" hidden></div>
+        <div id="bc-report" class="bc-report"></div>
+
+        <audio id="bc-listen" controls hidden aria-label="Broadcast repair audition"></audio>
+        <div class="secondary bc-downloads">
+          <a id="bc-wav" hidden download="splicemark-broadcast-repair.wav">Download WAV · 交件</a>
+          <a id="bc-plan" hidden download="splicemark-seam-plan.json">Seam plan JSON · 接缝计划</a>
+          <a id="bc-csv" hidden download="splicemark-source-ledger.csv">Source ledger CSV</a>
+          <a id="bc-verify" hidden download="splicemark-verification.json">Verification report JSON · 逐帧复验</a>
+        </div>
+
+        <div class="ledger-scroll">
+          <table id="bc-ledger" hidden>
+            <caption>Real seam ledger — click a row to audition from that seam（点击行按真实接缝试听）</caption>
+            <thead><tr><th scope="col">#</th><th scope="col">Source</th><th scope="col">Primary frames</th><th scope="col">Provider frames</th><th scope="col">Seam</th><th scope="col">Sign-off / attestation</th></tr></thead>
+            <tbody id="bc-ledger-body"></tbody>
+          </table>
+        </div>
       </section>
     </div>
   </main>

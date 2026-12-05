@@ -1,0 +1,205 @@
+{
+  "format": "splicemark-seam-plan/v1",
+  "scenarioId": "splicemark-broadcast-teaching-388",
+  "title": "SpliceMark public-broadcast teaching repair",
+  "revision": 1,
+  "clock": {
+    "rate": 8000,
+    "channels": 2,
+    "primaryFrames": 16000
+  },
+  "sources": [
+    {
+      "id": "primary",
+      "label": "Primary",
+      "kind": "primary",
+      "file": "data/teaching-primary.wav",
+      "sha256": null,
+      "frames": 16000,
+      "clock": {
+        "offset": 0,
+        "primaryAnchor": null,
+        "sourceAnchor": null,
+        "first": 0,
+        "end": 16000,
+        "sourceFrames": 16000
+      },
+      "alignmentDecision": {
+        "primaryAnchor": 2400,
+        "sourceAnchor": 2400
+      },
+      "fileSha256": "aa183b75c0f3c49fb5a593667e6e34438c6b2fe824348eba35d12814dc550b11"
+    },
+    {
+      "id": "backup1",
+      "label": "Backup 1",
+      "kind": "backup",
+      "file": "data/teaching-backup.wav",
+      "sha256": "08a5d77a8abb5b11c4f5cae595e62986e0ddf8903ffede8a6117f54e92bee50c",
+      "frames": 16384,
+      "clock": {
+        "offset": 128,
+        "primaryAnchor": 2400,
+        "sourceAnchor": 2528,
+        "first": 0,
+        "end": 16000,
+        "sourceFrames": 16384
+      },
+      "alignmentDecision": {
+        "primaryAnchor": 2400,
+        "sourceAnchor": 2528
+      },
+      "fileSha256": "08a5d77a8abb5b11c4f5cae595e62986e0ddf8903ffede8a6117f54e92bee50c"
+    },
+    {
+      "id": "backup2",
+      "label": "Backup 2",
+      "kind": "backup",
+      "file": "data/teaching-backup-2.wav",
+      "sha256": "61b51020b6c46dc6febd29dd1082177c4d1f67927212a2f64c8218d24a40dd82",
+      "frames": 16000,
+      "clock": {
+        "offset": -64,
+        "primaryAnchor": 2400,
+        "sourceAnchor": 2336,
+        "first": 64,
+        "end": 16000,
+        "sourceFrames": 16000
+      },
+      "alignmentDecision": {
+        "primaryAnchor": 2400,
+        "sourceAnchor": 2336
+      },
+      "fileSha256": "61b51020b6c46dc6febd29dd1082177c4d1f67927212a2f64c8218d24a40dd82"
+    },
+    {
+      "id": "room",
+      "label": "Room tone",
+      "kind": "room",
+      "file": "data/teaching-room-tone.wav",
+      "sha256": "76a4b9a816670d67f6d35076b0527ae45617b1d0fcea1502130ee68d32cfea7f",
+      "frames": 16000,
+      "clock": {
+        "offset": 0,
+        "primaryAnchor": null,
+        "sourceAnchor": null,
+        "first": 0,
+        "end": 16000,
+        "sourceFrames": 16000
+      },
+      "alignmentDecision": {
+        "offset": 0
+      },
+      "fileSha256": "76a4b9a816670d67f6d35076b0527ae45617b1d0fcea1502130ee68d32cfea7f"
+    }
+  ],
+  "authorization": {
+    "version": 1,
+    "bans": [
+      {
+        "id": "ban-b1-5120-name-a",
+        "source": "backup1",
+        "from": 5120,
+        "to": 6400,
+        "reason": "Audience name spot A near main frame 5120: Backup 1 only is outside the authorization boundary."
+      },
+      {
+        "id": "ban-b1-6900-name-b",
+        "source": "backup1",
+        "from": 6900,
+        "to": 7248,
+        "reason": "Audience name spot B: Backup 1 pronunciation is not cleared for public broadcast."
+      },
+      {
+        "id": "ban-b2-6900-name-b",
+        "source": "backup2",
+        "from": 6900,
+        "to": 7248,
+        "reason": "Audience name spot B: Backup 2 did not capture the complete cleared pronunciation."
+      }
+    ]
+  },
+  "routing": {
+    "start": 4980,
+    "end": 7680,
+    "fade": 64,
+    "outFade": 128,
+    "preferences": [
+      "backup1",
+      "backup2",
+      "room"
+    ],
+    "routed": true
+  },
+  "steps": [
+    {
+      "source": "backup1",
+      "from": 4980,
+      "to": 5120
+    },
+    {
+      "source": "backup2",
+      "from": 5120,
+      "to": 6400
+    },
+    {
+      "source": "backup1",
+      "from": 6400,
+      "to": 6900
+    },
+    {
+      "source": "room",
+      "from": 6900,
+      "to": 7248
+    },
+    {
+      "source": "backup1",
+      "from": 7248,
+      "to": 7680
+    }
+  ],
+  "seams": [
+    {
+      "at": 4980,
+      "left": "primary",
+      "right": "backup1",
+      "fade": 64,
+      "placement": "right"
+    },
+    {
+      "at": 5120,
+      "left": "backup1",
+      "right": "backup2",
+      "fade": 64,
+      "placement": "left"
+    },
+    {
+      "at": 6400,
+      "left": "backup2",
+      "right": "backup1",
+      "fade": 64,
+      "placement": "right"
+    },
+    {
+      "at": 6900,
+      "left": "backup1",
+      "right": "room",
+      "fade": 64,
+      "placement": "left"
+    },
+    {
+      "at": 7248,
+      "left": "room",
+      "right": "backup1",
+      "fade": 64,
+      "placement": "right"
+    },
+    {
+      "at": 7680,
+      "left": "backup1",
+      "right": "primary",
+      "fade": 128,
+      "placement": "left"
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+row,kind,source_id,source_label,primary_from,primary_to,frames,provider_from,provider_to,exact_provider_frames,checked_frames,primary_verbatim,sign_off
+1,pure,primary,Primary,0,4980,4980,0,4980,4980,4980,yes,primary-verbatim
+2,fade,backup1,Primary → Backup 1,4980,5044,64,5108,5172,3,64,no,blend:primary->backup1
+3,pure,backup1,Backup 1,5044,5056,12,5172,5184,12,12,no,replacement:backup1
+4,fade,backup1,Backup 1 → Backup 2,5056,5120,64,5184,5248,1,64,no,blend:backup1->backup2
+5,pure,backup2,Backup 2,5120,6400,1280,5056,6336,1280,1280,no,replacement:backup2
+6,fade,backup1,Backup 2 → Backup 1,6400,6464,64,6528,6592,1,64,no,blend:backup2->backup1
+7,pure,backup1,Backup 1,6464,6836,372,6592,6964,372,372,no,replacement:backup1
+8,fade,backup1,Backup 1 → Room tone,6836,6900,64,6964,7028,1,64,no,blend:backup1->room
+9,pure,room,Room tone,6900,7248,348,6900,7248,348,348,no,replacement:room
+10,fade,backup1,Room tone → Backup 1,7248,7312,64,7376,7440,1,64,no,blend:room->backup1
+11,pure,backup1,Backup 1,7312,7552,240,7440,7680,240,240,no,replacement:backup1
+12,fade,backup1,Backup 1 → Primary,7552,7680,128,7680,7808,3,128,no,blend:backup1->primary
+13,pure,primary,Primary,7680,16000,8320,7680,16000,8320,8320,yes,primary-verbatim
+SUMMARY,,,,,,16000,,,,,PASS,replay=0;auth=0;outside=true
